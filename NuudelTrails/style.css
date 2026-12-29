@@ -1,0 +1,55 @@
+/* Custom subtle scrollbars & teleport view transitions */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0284C7;
+}
+.glass-nav {
+  background: rgba(9, 19, 38, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+/* Instant SPA Teleport Animation */
+.teleport-view {
+  display: none;
+}
+.teleport-view.active-view {
+  display: block;
+  animation: teleportReveal 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes teleportReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in-up {
+  animation: teleportReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+/* Graceful gradient fallbacks for photography */
+.img-fallback-bg {
+  background: linear-gradient(135deg, #060D1B 0%, #132547 55%, #0284C7 100%);
+}
+.pill-checkbox:checked + label {
+  background-color: #0284C7;
+  color: #FFFFFF;
+  border-color: #0284C7;
+}
+/* Ensure native date picker icon stays clean on light inputs */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
+  cursor: pointer;
+}

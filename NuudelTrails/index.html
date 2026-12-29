@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NomadsKhanora — Authentic Mongolian Tours &amp; Expeditions</title>
+  
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#091326',
+            navy: {
+              950: '#060D1B',
+              900: '#091326',
+              850: '#0F1E3A',
+              800: '#132547',
+              700: '#1B3461',
+            },
+            cerulean: {
+              300: '#7DD3FC',
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+            },
+            amber: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            snow: '#F8FAFC',
+            mist: '#CBD5E1',
+            slateblue: '#94A3B8'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 20px 50px -15px rgba(3, 8, 20, 0.65)',
+            'floating': '0 25px 60px -15px rgba(2, 6, 18, 0.85)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-white text-slate-700 font-sans antialiased selection:bg-cerulean-500 selection:text-white overflow-x-hidden flex flex-col min-h-screen">
+
+  <!-- ===================================================================== -->
+  <!-- TOP UTILITY BAR (ULAANBAATAR LOCAL DESK INFO)                         -->
+  <!-- ===================================================================== -->
+  <div class="bg-navy-950 text-mist/80 text-xs py-2 px-4 sm:px-8 lg:px-14 border-b border-cerulean-300/15 relative z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4 sm:gap-6">
+        <span class="flex items-center gap-1.5">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cerulean-400"></i>
+          <span>Ulaanbaatar  • Bayangol District, Mongolia</span>
+        </span>
+        <span class="hidden md:flex items-center gap-1.5">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-cerulean-400"></i>
+          <span>+976 8889-2569</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="hidden sm:inline text-amber-400 font-medium">Free Cancellation up to 24 Hours Before Departure</span>
+        <span class="px-2 py-0.5 rounded bg-navy-800 border border-cerulean-300/20 text-[11px] font-semibold tracking-wider uppercase text-snow">EN • USD ($)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NAVIGATION BAR WITH INSTANT SPA "TELEPORT" MENU SWITCHING             -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="sticky top-0 inset-x-0 z-40 transition-all duration-300 py-4 px-4 sm:px-8 lg:px-14 glass-nav text-snow border-b border-cerulean-300/15 shadow-editorial">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Brand Logo (Teleports to Home) -->
+      <button onclick="teleportTo('home')" class="flex items-center gap-3 group text-left">
+        <div class="w-10 h-10 rounded-full bg-navy-800 border border-cerulean-400/30 text-cerulean-400 flex items-center justify-center transition-transform duration-500 group-hover:rotate-45 shadow-md">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-serif text-lg sm:text-xl tracking-[0.14em] font-bold block leading-none text-snow">NOMADS</span>
+          <span class="text-[10px] tracking-[0.32em] uppercase text-cerulean-400 font-bold block mt-1">KHANORA · Mongolia</span>
+         
+        </div>
+      </button>
+
+      <!-- Desktop Teleport Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-2 text-sm font-semibold">
+        <button onclick="teleportTo('home')" data-nav="home" class="nav-link px-4 py-2 rounded-full transition-all bg-cerulean-400 text-navy-950 font-bold shadow-sm">
+          Home
+        </button>
+        <button onclick="teleportTo('tours')" data-nav="tours" class="nav-link px-4 py-2 rounded-full transition-all text-mist hover:text-snow hover:bg-navy-800">
+          Tours
+        </button>
+        <button onclick="teleportTo('destinations')" data-nav="destinations" class="nav-link px-4 py-2 rounded-full transition-all text-mist hover:text-snow hover:bg-navy-800">
+          Destinations
+        </button>
+        <button onclick="teleportTo('about')" data-nav="about" class="nav-link px-4 py-2 rounded-full transition-all text-mist hover:text-snow hover:bg-navy-800">
+          About Us
+        </button>
+        <button onclick="teleportTo('guide')" data-nav="guide" class="nav-link px-4 py-2 rounded-full transition-all text-mist hover:text-snow hover:bg-navy-800">
+          Travel Guide
+        </button>
+        <button onclick="teleportTo('contact')" data-nav="contact" class="nav-link px-4 py-2 rounded-full transition-all text-mist hover:text-snow hover:bg-navy-800">
+          Contact
+        </button>
+      </nav>
+
+      <!-- Right CTA & Mobile Drawer Button -->
+      <div class="flex items-center gap-3">
+        <button onclick="teleportTo('contact')" class="bg-cerulean-400 hover:bg-cerulean-300 text-navy-950 text-xs sm:text-sm font-bold tracking-wide px-5 py-2.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg active:scale-95 flex items-center gap-2">
+          <span>Custom Trip</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </button>
+
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-full border border-cerulean-300/25 text-snow hover:bg-navy-800 transition-colors" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Teleport Menu Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden mt-4 mx-auto max-w-7xl rounded-2xl bg-navy-850 text-snow p-5 shadow-2xl border border-cerulean-300/20">
+      <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
+        <button onclick="teleportTo('home'); toggleMobileMenu()" data-mnav="home" class="mnav-link text-left px-4 py-3 rounded-xl bg-cerulean-400 text-navy-950 font-bold">Home</button>
+        <button onclick="teleportTo('tours'); toggleMobileMenu()" data-mnav="tours" class="mnav-link text-left px-4 py-3 rounded-xl text-mist hover:bg-navy-800">All Tours</button>
+        <button onclick="teleportTo('destinations'); toggleMobileMenu()" data-mnav="destinations" class="mnav-link text-left px-4 py-3 rounded-xl text-mist hover:bg-navy-800">Destinations</button>
+        <button onclick="teleportTo('about'); toggleMobileMenu()" data-mnav="about" class="mnav-link text-left px-4 py-3 rounded-xl text-mist hover:bg-navy-800">About Us</button>
+        <button onclick="teleportTo('guide'); toggleMobileMenu()" data-mnav="guide" class="mnav-link text-left px-4 py-3 rounded-xl text-mist hover:bg-navy-800">Travel Guide</button>
+        <button onclick="teleportTo('contact'); toggleMobileMenu()" data-mnav="contact" class="mnav-link text-left px-4 py-3 rounded-xl text-mist hover:bg-navy-800">Contact</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTEXTUAL BREADCRUMB BAR (SHOWN ON SUB-PAGES WHEN TELEPORTED)        -->
+  <!-- ===================================================================== -->
+  <div id="breadcrumb-bar" class="hidden bg-slate-50 border-b border-slate-200 py-3 px-4 sm:px-8 lg:px-14">
+    <div class="max-w-7xl mx-auto flex items-center justify-between text-xs font-medium text-slate-500">
+      <div class="flex items-center gap-2">
+        <button onclick="teleportTo('home')" class="hover:text-cerulean-600 flex items-center gap-1 font-semibold text-slate-900">
+          <i data-lucide="home" class="w-3.5 h-3.5 text-cerulean-600"></i>
+          <span>Home</span>
+        </button>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-50"></i>
+        <span id="breadcrumb-current" class="text-cerulean-600 font-bold uppercase tracking-wider">Tours</span>
+      </div>
+      <button onclick="teleportTo('home')" class="text-slate-900 hover:text-cerulean-600 font-semibold flex items-center gap-1">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        <span>Back to Home</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN MULTI-VIEW TELEPORT CONTAINER                                    -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 bg-white">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: HOME VIEW                                                   -->
+    <!-- =================================================================== -->
+    <div id="view-home" class="teleport-view active-view">
+      
+      <!-- 1A. FULL-BLEED HERO & DANISTA-STYLE TOUR FINDER BAR -->
+      <section class="relative min-h-[82vh] flex flex-col justify-between pt-16 pb-12 px-4 sm:px-8 lg:px-14 bg-navy-900">
+        <!-- Hero Background Image -->
+        <div class="absolute inset-0 z-0 overflow-hidden img-fallback-bg">
+          <img 
+            src="photos/Photoshot by Bayar Balgantseren.jpg" 
+            onerror="this.style.display='none'"
+            alt="Mongolian Steppe Horses and Golden Grasslands" 
+            class="w-full h-full object-cover object-center scale-105 opacity-65"
+          />
+          <div class="absolute inset-0 bg-gradient-to-b from-navy-950/90 via-navy-900/65 to-navy-950/90"></div>
+        </div>
+
+        <!-- Center Editorial Headline -->
+        <div class="relative z-10 max-w-5xl mx-auto text-center my-auto py-8 sm:py-12">
+
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl text-snow font-medium leading-[1.08] tracking-tight mb-6">
+            There is no  <span class="italic font-normal text-cerulean-400">Place Like Mongolia</span>
+          </h1>
+
+          <p class="max-w-2xl mx-auto text-mist text-base sm:text-lg lg:text-xl font-light leading-relaxed mb-8">
+            Authentic overland jeep expeditions, nomadic homestays, Gobi desert dunes, and horseback treks led by native Mongolian guides.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <button onclick="teleportTo('tours')" class="bg-cerulean-400 hover:bg-cerulean-300 text-navy-950 px-7 py-3.5 rounded-full text-sm font-bold tracking-wide transition-all duration-300 shadow-lg flex items-center gap-2">
+              <span>Explore All Mongolia Tours</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button onclick="teleportTo('destinations')" class="px-7 py-3.5 rounded-full text-sm font-semibold text-snow bg-navy-850/75 border border-cerulean-300/30 hover:bg-navy-800 hover:border-cerulean-400 backdrop-blur-sm transition-all duration-300">
+              Browse 5 Regions
+            </button>
+          </div>
+        </div>
+
+        <!-- Danista-Inspired Multi-Filter Tour Finder Bar (Teleports to Filtered Tours Page) -->
+        <div class="relative z-20 max-w-6xl w-full mx-auto mt-6">
+          <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-floating border border-slate-200">
+            <form onsubmit="handleHomeTourSearch(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+              
+              <!-- Destination Region -->
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-cerulean-500 transition-colors">
+                <label for="home-region" class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-1">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cerulean-600"></i>
+                  Destination Region
+                </label>
+                <select id="home-region" class="w-full bg-transparent text-slate-900 font-semibold text-sm focus:outline-none cursor-pointer">
+                  <option value="All" class="bg-white text-slate-900">All Mongolia Regions</option>
+                  <option value="Central Mongolia" class="bg-white text-slate-900">Central Mongolia &amp; Orkhon</option>
+                  <option value="Gobi Desert" class="bg-white text-slate-900">Great Gobi Desert</option>
+                  <option value="Khuvsgul & North" class="bg-white text-slate-900">Lake Khuvsgul &amp; Tsaatan</option>
+                  <option value="Terelj National Park" class="bg-white text-slate-900">Gorkhi-Terelj National Park</option>
+                  <option value="Western Altai" class="bg-white text-slate-900">Western Altai &amp; Eagle Hunters</option>
+                </select>
+              </div>
+
+              <!-- Activity Type -->
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-cerulean-500 transition-colors">
+                <label for="home-activity" class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-1">
+                  <i data-lucide="compass" class="w-3.5 h-3.5 text-cerulean-600"></i>
+                  Tour Style / Activity
+                </label>
+                <select id="home-activity" class="w-full bg-transparent text-slate-900 font-semibold text-sm focus:outline-none cursor-pointer">
+                  <option value="All" class="bg-white text-slate-900">All Adventure Styles</option>
+                  <option value="Jeep Expedition" class="bg-white text-slate-900">4x4 Overland Jeep Tour</option>
+                  <option value="Horse Riding" class="bg-white text-slate-900">Steppe Horseback Riding</option>
+                  <option value="Nomadic Culture" class="bg-white text-slate-900">Nomadic &amp; Reindeer Culture</option>
+                  <option value="Hiking" class="bg-white text-slate-900">Alpine &amp; Valley Hiking</option>
+                </select>
+              </div>
+
+              <!-- Duration -->
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-cerulean-500 transition-colors">
+                <label for="home-duration" class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-1">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-cerulean-600"></i>
+                  Duration
+                </label>
+                <select id="home-duration" class="w-full bg-transparent text-slate-900 font-semibold text-sm focus:outline-none cursor-pointer">
+                  <option value="All" class="bg-white text-slate-900">Any Duration (1 – 14 Days)</option>
+                  <option value="short" class="bg-white text-slate-900">Day Trips &amp; Short (1–3 Days)</option>
+                  <option value="medium" class="bg-white text-slate-900">Classic Expeditions (4–8 Days)</option>
+                  <option value="long" class="bg-white text-slate-900">Grand Circuits (9+ Days)</option>
+                </select>
+              </div>
+
+              <!-- Submit Search & Teleport -->
+              <div class="h-full flex items-center">
+                <button type="submit" class="w-full h-full min-h-[58px] bg-navy-900 hover:bg-navy-800 text-white rounded-2xl font-bold text-sm tracking-wide transition-all duration-300 flex items-center justify-center gap-2.5 shadow-md hover:shadow-lg active:scale-[0.99]">
+                  <i data-lucide="search" class="w-4 h-4 text-cerulean-400"></i>
+                  <span>Search Tours</span>
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1B. DANISTA-STYLE PROMO & SPECIAL OFFERS ROW -->
+      <section class="py-12 px-4 sm:px-8 lg:px-14 max-w-7xl mx-auto bg-white">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Promo 2 (White Surface Card) -->
+          <div onclick="teleportTo('tours', { duration: 'short' })" class="cursor-pointer group rounded-3xl p-6 bg-white border border-slate-200 flex items-center justify-between gap-4 hover:-translate-y-1 hover:border-cerulean-500 transition-all shadow-sm hover:shadow-md">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-cerulean-600 text-white text-[10px] font-bold uppercase tracking-wider mb-2">Daily Departures</span>
+              <h3 class="font-serif text-xl text-slate-900 font-medium mb-1">Ulaanbaatar Day &amp; 3-Day Trips</h3>
+              <p class="text-xs text-slate-600">Terelj National Park, Chinggis Statue &amp; nomadic family lunch from $75.</p>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-slate-100 text-navy-900 group-hover:bg-navy-900 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+              <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <!-- Promo 3 (White Surface Card) -->
+          <div onclick="teleportTo('contact')" class="cursor-pointer group rounded-3xl p-6 bg-white border border-slate-200 flex items-center justify-between gap-4 hover:-translate-y-1 hover:border-cerulean-500 transition-all shadow-sm hover:shadow-md">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-navy-900 text-cerulean-400 text-[10px] font-bold uppercase tracking-wider mb-2">Tailor-Made 4x4</span>
+              <h3 class="font-serif text-xl text-slate-900 font-medium mb-1">Private Group &amp; Solo Deals</h3>
+              <p class="text-xs text-slate-600">Join-in small groups (max 6 guests) or private Toyota Land Cruiser charters.</p>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-slate-100 text-navy-900 group-hover:bg-navy-900 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+              <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1C. PERFECT DESTINATIONS GRID (CLICK TELEPORTS TO FILTERED TOURS) -->
+      <section class="py-14 sm:py-20 px-4 sm:px-8 lg:px-14 max-w-7xl mx-auto bg-white">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-cerulean-600 block mb-2">Explore By Region</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-slate-900 font-medium">
+              Perfect <span class="italic font-normal text-navy-900">Destinations</span>
+            </h2>
+          </div>
+          <button onclick="teleportTo('destinations')" class="text-sm font-semibold text-navy-900 hover:text-cerulean-600 flex items-center gap-2 transition-colors">
+            <span>View Full Regional Guide</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dest Card 1: Gobi Desert -->
+          <div onclick="teleportTo('tours', { region: 'Gobi Desert' })" class="cursor-pointer group relative rounded-3xl overflow-hidden aspect-[4/3] img-fallback-bg border border-slate-200 shadow-md">
+            <img src="photos/Great Gobi Desert.jpg" onerror="this.style.display='none'" alt="Great Gobi Desert Sand Dunes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent"></div>
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/95 text-navy-900 text-xs font-semibold shadow-sm">
+              Southern Mongolia
+            </div>
+            <div class="absolute bottom-5 left-6 right-6 text-snow">
+              <h3 class="font-serif text-2xl font-medium mb-1">Great Gobi Desert</h3>
+              <p class="text-xs text-mist mb-3">Khongor Singing Dunes, Flaming Cliffs &amp; Bactrian Camels</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cerulean-300 group-hover:translate-x-1 transition-transform">
+                <span>Browse Gobi Tours</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </div>
+
+          <!-- Dest Card 2: Central Mongolia -->
+          <div onclick="teleportTo('tours', { region: 'Central Mongolia' })" class="cursor-pointer group relative rounded-3xl overflow-hidden aspect-[4/3] img-fallback-bg border border-slate-200 shadow-md">
+            <img src="photos/Ulaan_tsutgalan_b07f14ab85.webp" onerror="this.style.display='none'" alt="Orkhon Valley Steppe Mongolia" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent"></div>
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/95 text-navy-900 text-xs font-semibold shadow-sm">
+                UNESCO
+            </div>
+            <div class="absolute bottom-5 left-6 right-6 text-snow">
+              <h3 class="font-serif text-2xl font-medium mb-1">Central Mongolia &amp; Orkhon</h3>
+              <p class="text-xs text-mist mb-3">Kharkhorin Ancient Capital, Erdene Zuu &amp; Nomadic Horse Herders</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cerulean-300 group-hover:translate-x-1 transition-transform">
+                <span>Browse Central Tours</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </div>
+
+          <!-- Dest Card 3: Lake Khuvsgul & North -->
+          <div onclick="teleportTo('tours', { region: 'Khuvsgul & North' })" class="cursor-pointer group relative rounded-3xl overflow-hidden aspect-[4/3] img-fallback-bg border border-slate-200 shadow-md">
+            <img src="photos/khuvsgul-lake-also-known.jpg" onerror="this.style.display='none'" alt="Lake Khuvsgul Taiga Mountains" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent"></div>
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/95 text-navy-900 text-xs font-semibold shadow-sm">
+              Blue Pearl &amp; Taiga
+            </div>
+            <div class="absolute bottom-5 left-6 right-6 text-snow">
+              <h3 class="font-serif text-2xl font-medium mb-1">Lake Khuvsgul &amp; Tsaatan</h3>
+              <p class="text-xs text-mist mb-3">Crystal Alpine Waters &amp; Dukha Reindeer Herders of the Taiga</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cerulean-300 group-hover:translate-x-1 transition-transform">
+                <span>Browse Northern Tours</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </div>
+
+          <!-- Dest Card 4: Gorkhi-Terelj National Park -->
+          <div onclick="teleportTo('tours', { region: 'Terelj National Park' })" class="cursor-pointer group relative rounded-3xl overflow-hidden aspect-[4/3] img-fallback-bg border border-slate-200 shadow-md">
+            <img src="photos/gorkhi terelj national park.jpeg" onerror="this.style.display='none'" alt="Gorkhi-Terelj Granite Peaks" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent"></div>
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/95 text-navy-900 text-xs font-semibold shadow-sm">
+              1 Hour from UB
+            </div>
+            <div class="absolute bottom-5 left-6 right-6 text-snow">
+              <h3 class="font-serif text-2xl font-medium mb-1">Gorkhi-Terelj National Park</h3>
+              <p class="text-xs text-mist mb-3">Turtle Rock, Aryabal Meditation Temple &amp; Chinggis Khaan Statue</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cerulean-300 group-hover:translate-x-1 transition-transform">
+                <span>Browse Terelj Tours</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </div>
+
+          <!-- Dest Card 5: Western Altai Mountains -->
+          <div onclick="teleportTo('tours', { region: 'Western Altai' })" class="cursor-pointer group relative rounded-3xl overflow-hidden aspect-[4/3] img-fallback-bg border border-slate-200 shadow-md">
+            <img src="photos/Tavan_Bogd_Mountain.jpg" onerror="this.style.display='none'" alt="Altai Snow Peaks Mongolia" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent"></div>
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/95 text-navy-900 text-xs font-semibold shadow-sm">
+              Bayan-Ölgii
+            </div>
+            <div class="absolute bottom-5 left-6 right-6 text-snow">
+              <h3 class="font-serif text-2xl font-medium mb-1">Western Altai &amp; Eagle Hunters</h3>
+              <p class="text-xs text-mist mb-3">Altai Tavan Bogd Glaciers &amp; Kazakh Golden Eagle Traditions</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cerulean-300 group-hover:translate-x-1 transition-transform">
+                <span>Browse Altai Tours</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </div>
+
+          <!-- Dest Card 6: Bespoke Multi-Region (Rich Dark Blue Feature Card) -->
+          <div onclick="teleportTo('contact')" class="cursor-pointer group relative rounded-3xl overflow-hidden aspect-[4/3] bg-navy-900 p-8 flex flex-col justify-between border border-navy-800 shadow-lg">
+            <div class="w-12 h-12 rounded-2xl bg-cerulean-400/15 border border-cerulean-400/40 flex items-center justify-center text-cerulean-400">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-cerulean-400 block mb-2">Custom Overland Route</span>
+              <h3 class="font-serif text-2xl sm:text-3xl text-snow mb-2">Combine Gobi, Steppe &amp; Taiga</h3>
+              <p class="text-xs sm:text-sm text-mist mb-5">
+                Tell our Ulaanbaatar route designers your dates and pace—we build custom 4x4 circuits across any combination of provinces.
+              </p>
+              <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cerulean-400 text-navy-950 text-xs font-bold uppercase tracking-wider group-hover:bg-cerulean-300 transition-colors">
+                <span>Design My Route</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1D. FEATURED POPULAR TOURS ON HOME -->
+      <section class="py-16 sm:py-24 bg-slate-50 border-y border-slate-200 px-4 sm:px-8 lg:px-14">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.25em] text-cerulean-600 block mb-2">Traveler Favorites</span>
+              <h2 class="font-serif text-3xl sm:text-5xl text-slate-900 font-medium">
+                Best-Selling <span class="italic font-normal text-navy-900">Mongolia Expeditions</span>
+              </h2>
+            </div>
+            <button onclick="teleportTo('tours')" class="px-6 py-3 rounded-full bg-white border border-slate-300 text-slate-900 text-xs font-bold uppercase tracking-wider hover:bg-navy-900 hover:text-white hover:border-navy-900 transition-colors flex items-center gap-2 self-start sm:self-auto shadow-sm">
+              <span>View All 22 Tours</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div id="home-featured-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Top 3 featured tours rendered via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 1E. WHY TRAVEL WITH NOMADSKHANORA -->
+      <section class="py-16 sm:py-24 px-4 sm:px-8 lg:px-14 max-w-7xl mx-auto bg-white">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-cerulean-600 block mb-3">Why NomadsKhanora</span>
+            <h2 class="font-serif text-3xl sm:text-4xl text-slate-900 font-medium leading-tight mb-5">
+              Mongolian Owned. <span class="italic font-normal text-navy-900">Locally Run.</span>
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+              Based in Ulaanbaatar, we plan every trip ourselves and work directly with nomadic herding families, so your journey is personal and tourism income stays on the steppe.
+            </p>
+            <button onclick="teleportTo('about')" class="px-6 py-3 rounded-full bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm">
+              About Us
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="p-6 rounded-3xl bg-white shadow-md border border-slate-200">
+              <div class="w-11 h-11 rounded-2xl bg-navy-900 text-cerulean-400 flex items-center justify-center mb-4"><i data-lucide="users" class="w-5 h-5"></i></div>
+              <h3 class="font-serif text-xl text-slate-900 mb-2">Small Groups</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Join-in departures with a maximum of 6 guests, or a private tour for your own party.</p>
+            </div>
+            <div class="p-6 rounded-3xl bg-white shadow-md border border-slate-200">
+              <div class="w-11 h-11 rounded-2xl bg-navy-900 text-cerulean-400 flex items-center justify-center mb-4"><i data-lucide="tent" class="w-5 h-5"></i></div>
+              <h3 class="font-serif text-xl text-slate-900 mb-2">Nomadic Homestays</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Sleep in gers, share milk tea and meals with herding families along the route.</p>
+            </div>
+            <div class="p-6 rounded-3xl bg-white shadow-md border border-slate-200">
+              <div class="w-11 h-11 rounded-2xl bg-navy-900 text-cerulean-400 flex items-center justify-center mb-4"><i data-lucide="route" class="w-5 h-5"></i></div>
+              <h3 class="font-serif text-xl text-slate-900 mb-2">Flexible Routes</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Choose one of our 22 tours or tell us your dates and we will design a custom itinerary.</p>
+            </div>
+            <div class="p-6 rounded-3xl bg-white shadow-md border border-slate-200">
+              <div class="w-11 h-11 rounded-2xl bg-navy-900 text-cerulean-400 flex items-center justify-center mb-4"><i data-lucide="languages" class="w-5 h-5"></i></div>
+              <h3 class="font-serif text-xl text-slate-900 mb-2">English-Speaking Guides</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Local guides who grew up in the countryside help you connect with nomadic hosts.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: ALL TOURS CATALOG VIEW (TELEPORT DESTINATION)               -->
+    <!-- =================================================================== -->
+    <div id="view-tours" class="teleport-view">
+      <!-- Page Banner (Rich Dark Blue Header) -->
+      <section class="bg-navy-900 text-snow py-14 sm:py-20 px-4 sm:px-8 lg:px-14 border-b border-navy-800">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-[0.28em] text-cerulean-400 block mb-3">2026 – 2027 Departures</span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-medium mb-4">Mongolia Tours &amp; Overland Expeditions</h1>
+          <p class="max-w-2xl text-mist text-sm sm:text-base">
+            Filter by region, travel activity, or duration. All tours are available as private departures any day of the year or scheduled small-group join-in expeditions.
+          </p>
+        </div>
+      </section>
+
+      <!-- Filter Controls & Catalog Grid (Crisp White Surface) -->
+      <section class="py-12 px-4 sm:px-8 lg:px-14 max-w-7xl mx-auto bg-white">
+        <!-- Interactive Filter Bar -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 mb-10">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Region Filter -->
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Region</label>
+              <select id="tours-filter-region" onchange="applyToursPageFilters()" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold text-sm focus:outline-none focus:border-cerulean-500">
+                <option value="All">All Regions</option>
+                <option value="Central Mongolia">Central Mongolia</option>
+                <option value="Gobi Desert">Gobi Desert</option>
+                <option value="Khuvsgul & North">Khuvsgul &amp; North</option>
+                <option value="Terelj National Park">Terelj National Park</option>
+                <option value="Western Altai">Western Altai</option>
+              </select>
+            </div>
+
+            <!-- Activity Filter -->
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Activity Style</label>
+              <select id="tours-filter-activity" onchange="applyToursPageFilters()" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold text-sm focus:outline-none focus:border-cerulean-500">
+                <option value="All">All Styles</option>
+                <option value="Jeep Expedition">Jeep Expedition</option>
+                <option value="Horse Riding">Horse Riding</option>
+                <option value="Nomadic Culture">Nomadic Culture</option>
+                <option value="Hiking">Hiking</option>
+              </select>
+            </div>
+
+            <!-- Duration Filter -->
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Duration</label>
+              <select id="tours-filter-duration" onchange="applyToursPageFilters()" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold text-sm focus:outline-none focus:border-cerulean-500">
+                <option value="All">All Durations</option>
+                <option value="short">1 – 3 Days (Short &amp; Day Trips)</option>
+                <option value="medium">4 – 8 Days (Classic Tours)</option>
+                <option value="long">9+ Days (Grand Circuits)</option>
+              </select>
+            </div>
+
+            <!-- Sort Filter -->
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Sort By</label>
+              <select id="tours-sort" onchange="applyToursPageFilters()" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold text-sm focus:outline-none focus:border-cerulean-500">
+                <option value="featured">Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="days-asc">Duration: Shortest First</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Filter Summary & Reset -->
+          <div class="mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <span id="tours-count-label" class="font-semibold text-slate-900">Showing 22 Mongolia Expeditions</span>
+            <button onclick="resetToursFilters()" class="text-cerulean-600 hover:text-navy-900 font-bold uppercase tracking-wider">
+              Reset All Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Tours Cards Grid -->
+        <div id="all-tours-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="tours-empty-state" class="hidden text-center py-16 px-6 rounded-3xl bg-slate-50 border border-slate-200">
+          <i data-lucide="compass" class="w-12 h-12 text-cerulean-600 mx-auto mb-3"></i>
+          <h3 class="font-serif text-2xl text-slate-900 mb-2">No exact matches for that filter combination</h3>
+          <p class="text-slate-500 text-sm max-w-md mx-auto mb-6">Reset filters to see all scheduled routes, or let us build a private custom itinerary for your dates.</p>
+          <div class="flex justify-center gap-3">
+            <button onclick="resetToursFilters()" class="px-5 py-2.5 rounded-full bg-white border border-slate-300 text-slate-900 text-xs font-bold uppercase tracking-wider">Show All Tours</button>
+            <button onclick="teleportTo('contact')" class="px-5 py-2.5 rounded-full bg-navy-900 text-white text-xs font-bold uppercase tracking-wider">Request Custom Tour</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: DESTINATIONS REGIONAL ATLAS VIEW (TELEPORT DESTINATION)     -->
+    <!-- =================================================================== -->
+    <div id="view-destinations" class="teleport-view">
+      <section class="bg-navy-900 text-snow py-14 sm:py-20 px-4 sm:px-8 lg:px-14 border-b border-navy-800">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-[0.28em] text-cerulean-400 block mb-3">Land of the Eternal Blue Sky</span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-medium mb-4">Mongolia’s Iconic Travel Regions</h1>
+          <p class="max-w-2xl text-mist text-sm sm:text-base">
+            Spanning 1.56 million square kilometers—larger than Western Europe with just 3.5 million people—Mongolia offers extraordinary geographic diversity from singing sand dunes to alpine taiga lakes.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-14 px-4 sm:px-8 lg:px-14 max-w-7xl mx-auto space-y-12 bg-white" id="destinations-detail-list">
+        <!-- Populated dynamically via JS -->
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: ABOUT US VIEW (TELEPORT DESTINATION)                        -->
+    <!-- =================================================================== -->
+    <div id="view-about" class="teleport-view">
+      <section class="bg-navy-900 text-snow py-14 sm:py-20 px-4 sm:px-8 lg:px-14 border-b border-navy-800">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-[0.28em] text-cerulean-400 block mb-3">Our Heritage &amp; Ethics</span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-medium mb-4">Born in Mongolia</h1>
+          <p class="max-w-2xl text-mist text-sm sm:text-base">
+            Based in Ulaanbaatar, NomadsKhanora connects curious world travelers with authentic nomadic hospitality.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-16 px-4 sm:px-8 lg:px-14 max-w-7xl mx-auto bg-white">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+          <div class="rounded-3xl overflow-hidden aspect-[4/3] img-fallback-bg border border-slate-200 shadow-md">
+            <img src="photos/gorkhi terelj national park.jpeg" onerror="this.style.display='none'" alt="Mongolian Steppe Nomadic Ger Camp" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-cerulean-600 block mb-2">Direct Local Impact</span>
+            <h2 class="font-serif text-3xl sm:text-4xl text-slate-900 mb-5">Supporting Nomadic Families</h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+              Unlike foreign resellers who subcontract your trip through layers of agencies, NomadsKhanora plans and runs your journey directly from Ulaanbaatar.
+            </p>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+              We work directly with rural herding families and pay them fairly for homestays, meals and horses, so the money you spend supports life on the steppe.
+            </p>
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200">
+              <div>
+                <span class="font-serif text-2xl font-bold text-navy-900 block">Max 6</span>
+                <span class="text-xs text-slate-500">Guests per Group</span>
+              </div>
+              <div>
+                <span class="font-serif text-2xl font-bold text-navy-900 block">Vehicles</span>
+                <span class="text-xs text-slate-500">4x4 Land Cruisers &amp; Starex </span>
+              </div>
+              <div>
+                <span class="font-serif text-2xl font-bold text-cerulean-600 block">22</span>
+                <span class="text-xs text-slate-500">Ready-Made Tours</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Core Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="p-8 rounded-3xl bg-white shadow-md border border-slate-200">
+            <div class="w-12 h-12 rounded-2xl bg-navy-900 text-cerulean-400 flex items-center justify-center mb-5">
+              <i data-lucide="truck" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-slate-900 mb-3">Expedition-Grade 4x4 Fleet</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Mongolia’s off-road tracks demand rugged reliability. Our fleet includes late-model Toyota Land Cruiser 200/76 series and Hyundai Starex.
+            </p>
+          </div>
+
+          <div class="p-8 rounded-3xl bg-white shadow-md border border-slate-200">
+            <div class="w-12 h-12 rounded-2xl bg-navy-900 text-cerulean-400 flex items-center justify-center mb-5">
+              <i data-lucide="languages" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-slate-900 mb-3">Storyteller Local Guides</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Our fluent English-speaking guides grew up in the countryside. They bridge language barriers so you can share salted milk tea, stories, and laughter with nomadic hosts.
+            </p>
+          </div>
+
+          <div class="p-8 rounded-3xl bg-white shadow-md border border-slate-200">
+            <div class="w-12 h-12 rounded-2xl bg-navy-900 text-cerulean-400 flex items-center justify-center mb-5">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-slate-900 mb-3">Satellite Safety &amp; Comfort</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Every overland expedition carries Garmin inReach satellite communicators, comprehensive wilderness first-aid kits, and carefully vetted boutique ger camps with hot showers.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 5: MONGOLIA TRAVEL GUIDE VIEW (TELEPORT DESTINATION)           -->
+    <!-- =================================================================== -->
+    <div id="view-guide" class="teleport-view">
+      <section class="bg-navy-900 text-snow py-14 sm:py-20 px-4 sm:px-8 lg:px-14 border-b border-navy-800">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-[0.28em] text-cerulean-400 block mb-3">Essential Preparation</span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-medium mb-4">Mongolia Practical Travel Guide</h1>
+          <p class="max-w-2xl text-mist text-sm sm:text-base">
+            Everything international travelers need to know before landing at Chinggis Khaan International Airport (UBN)—from visa waivers and seasonal festivals to ger etiquette.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-14 px-4 sm:px-8 lg:px-14 max-w-7xl mx-auto space-y-14 bg-white">
+        <!-- Season-by-Season Calendar -->
+        <div>
+          <h2 class="font-serif text-3xl text-slate-900 mb-6">When to Visit Mongolia</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-cerulean-600">May – June</span>
+              <h3 class="font-serif text-xl text-slate-900 mt-1 mb-2">Wildflowers &amp; Baby Livestock</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Crisp sunny days (15°C–22°C), emerald valleys, newborn foals and camels, and quiet trails before peak summer.</p>
+            </div>
+            <div class="p-6 rounded-3xl bg-navy-900 text-snow border border-navy-800 shadow-lg">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">July – August</span>
+              <h3 class="font-serif text-xl mt-1 mb-2">High Summer &amp; Lake Season</h3>
+              <p class="text-xs text-mist leading-relaxed">Peak warmth (20°C–28°C), long warm days, and ideal conditions for Lake Khuvsgul &amp; northern taiga.</p>
+            </div>
+            <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-cerulean-600">September – October</span>
+              <h3 class="font-serif text-xl text-slate-900 mt-1 mb-2">Golden Steppe &amp; Eagle Festival</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Clear blue skies, golden larch forests, ideal Gobi temperatures, and the Golden Eagle Festival in Bayan-Ölgii (early October).</p>
+            </div>
+            <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-cerulean-600">November – April</span>
+              <h3 class="font-serif text-xl text-slate-900 mt-1 mb-2">Winter Ice &amp; Tsagaan Sar</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">For hardy adventurers: Khuvsgul Ice Festival, winter camel festivals, and Mongolian Lunar New Year.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Essential Travel Handbook Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
+            <h3 class="font-serif text-2xl text-slate-900 mb-4 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-6 h-6 text-cerulean-600"></i>
+              <span>Visa &amp; Entry Requirements</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+              Citizens of over 60 countries—including the USA, UK, EU nations, Canada, Australia, Japan, and South Korea—enjoy <strong class="text-slate-900">30-day visa-free entry</strong> into Mongolia for tourism.
+            </p>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Ensure your passport is valid for at least 6 months beyond your arrival date. Other nationalities can apply online via Mongolia’s official e-Visa portal in 3 business days.
+            </p>
+          </div>
+
+          <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
+            <h3 class="font-serif text-2xl text-slate-900 mb-4 flex items-center gap-2.5">
+              <i data-lucide="tent" class="w-6 h-6 text-cerulean-600"></i>
+              <span>Nomadic Ger (Yurt) Etiquette</span>
+            </h3>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li>• <strong class="text-slate-900">Step over, never on</strong> the wooden threshold when entering a family ger.</li>
+              <li>• Always accept a bowl of <em class="text-cerulean-600 font-semibold">Suutei Tsai</em> (salted milk tea) or snuff bottle with your <strong class="text-slate-900">right hand</strong>.</li>
+              <li>• Move clockwise around the interior of the ger and avoid leaning against the two central wooden pillars.</li>
+            </ul>
+          </div>
+
+          <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
+            <h3 class="font-serif text-2xl text-slate-900 mb-4 flex items-center gap-2.5">
+              <i data-lucide="backpack" class="w-6 h-6 text-cerulean-600"></i>
+              <span>Smart Layering Packing List</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Mongolia’s continental climate can shift from warm sunshine to cool evening winds in hours. Pack breathable merino base layers, a windproof/waterproof shell, sturdy broken-in hiking boots, sunglasses, high-SPF sunscreen, and a headlamp.
+            </p>
+          </div>
+
+          <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
+            <h3 class="font-serif text-2xl text-slate-900 mb-4 flex items-center gap-2.5">
+              <i data-lucide="wallet" class="w-6 h-6 text-cerulean-600"></i>
+              <span>Currency, SIM Cards &amp; Power</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              The local currency is the Mongolian Tugrik (MNT). Cards work in Ulaanbaatar, while cash (MNT) is used for rural souvenirs. We provide complimentary local 4G/5G SIM cards (Unitel/Mobicom) upon arrival and 220V inverter charging in our vehicles.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 6: CONTACT & CUSTOM TRIP VIEW (TELEPORT DESTINATION)           -->
+    <!-- =================================================================== -->
+    <div id="view-contact" class="teleport-view">
+      <section class="bg-navy-900 text-snow py-14 sm:py-20 px-4 sm:px-8 lg:px-14 border-b border-navy-800">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-[0.28em] text-cerulean-400 block mb-3">Ulaanbaatar Expedition Desk</span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-medium mb-4">Plan Your Custom Mongolia Journey</h1>
+          <p class="max-w-2xl text-mist text-sm sm:text-base">
+            Send us your preferred travel dates, group size, and dream destinations. Our Ulaanbaatar specialists respond within 12 hours with a detailed day-by-day proposal and transparent quote.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-14 px-4 sm:px-8 lg:px-14 max-w-7xl mx-auto bg-white">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Left: Contact Info Card (5 Cols - Rich Dark Blue Card) -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="p-8 rounded-3xl bg-navy-900 text-snow border border-navy-800 shadow-lg">
+              <h2 class="font-serif text-2xl mb-6">Ulaanbaatar Headquarters</h2>
+              
+              <div class="space-y-5 text-sm">
+                <div class="flex items-start gap-3.5">
+                  <i data-lucide="map-pin" class="w-5 h-5 text-cerulean-400 shrink-0 mt-0.5"></i>
+                  <div>
+                    <span class="font-bold block text-snow">Office Address</span>
+                    <span class="text-mist">5/35B, Zaluus Building, Jalkhanz Khutagt Street, Bayangol District, Ulaanbaatar, Mongolia</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <i data-lucide="phone-call" class="w-5 h-5 text-cerulean-400 shrink-0 mt-0.5"></i>
+                  <div>
+                    <span class="font-bold block text-snow">Phone</span>
+                    <span class="text-mist">+976 8889-2569</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <i data-lucide="mail" class="w-5 h-5 text-cerulean-400 shrink-0 mt-0.5"></i>
+                  <div>
+                    <span class="font-bold block text-snow">Email</span>
+                    <span class="text-cerulean-400 font-medium">NomadsKhanora@gmail.com</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <i data-lucide="clock" class="w-5 h-5 text-cerulean-400 shrink-0 mt-0.5"></i>
+                  <div>
+                    <span class="font-bold block text-snow">Desk Hours (ULAT / UTC+8)</span>
+                    <span class="text-mist">Monday – Saturday: 09:30 – 19:30</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200">
+              <h3 class="font-serif text-lg text-slate-900 mb-2">Complimentary Airport Pickup</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Every multi-day tour booking includes private meet-and-greet transfer from Chinggis Khaan International Airport (UBN) to your Ulaanbaatar hotel.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Custom Trip Form (7 Cols - Crisp White Card) -->
+          <div class="lg:col-span-7">
+            <div id="custom-trip-form-wrapper" class="p-6 sm:p-10 rounded-3xl bg-white shadow-md border border-slate-200">
+              <h2 class="font-serif text-2xl sm:text-3xl text-slate-900 mb-2">Tailor-Made Tour Request</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mb-6">No obligation. Receive a personalized itinerary &amp; transparent USD quote.</p>
+
+              <form onsubmit="submitCustomContactForm(event)" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">Full Name *</label>
+                    <input type="text" id="contact-name" required placeholder="e.g., Alex Morgan" class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:border-cerulean-500 focus:bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">Email Address *</label>
+                    <input type="email" id="contact-email" required placeholder="alex@example.com" class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:border-cerulean-500 focus:bg-white" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">Arrival Date</label>
+                    <input type="date" id="contact-date" value="2027-07-08" class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:border-cerulean-500 focus:bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">Duration (Days)</label>
+                    <input type="number" id="contact-days" min="1" max="30" value="8" class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:border-cerulean-500 focus:bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">Travelers</label>
+                    <input type="number" id="contact-guests" min="1" max="20" value="2" class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:border-cerulean-500 focus:bg-white" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">Regions You Wish to Explore</label>
+                  <div class="flex flex-wrap gap-2">
+                    <div>
+                      <input type="checkbox" id="reg-gobi" value="Gobi Desert" class="hidden pill-checkbox" checked>
+                      <label for="reg-gobi" class="px-3.5 py-2 rounded-full border border-slate-300 bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer inline-block">Gobi Desert</label>
+                    </div>
+                    <div>
+                      <input type="checkbox" id="reg-central" value="Central Mongolia" class="hidden pill-checkbox" checked>
+                      <label for="reg-central" class="px-3.5 py-2 rounded-full border border-slate-300 bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer inline-block">Central Mongolia</label>
+                    </div>
+                    <div>
+                      <input type="checkbox" id="reg-khuvsgul" value="Lake Khuvsgul" class="hidden pill-checkbox">
+                      <label for="reg-khuvsgul" class="px-3.5 py-2 rounded-full border border-slate-300 bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer inline-block">Lake Khuvsgul</label>
+                    </div>
+                    <div>
+                      <input type="checkbox" id="reg-tsaatan" value="Tsaatan Reindeer Herders" class="hidden pill-checkbox">
+                      <label for="reg-tsaatan" class="px-3.5 py-2 rounded-full border border-slate-300 bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer inline-block">Tsaatan Reindeer</label>
+                    </div>
+                    <div>
+                      <input type="checkbox" id="reg-altai" value="Western Altai" class="hidden pill-checkbox">
+                      <label for="reg-altai" class="px-3.5 py-2 rounded-full border border-slate-300 bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer inline-block">Western Altai</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">Trip Notes, Horse Riding Level, or Accommodation Style</label>
+                  <textarea id="contact-notes" rows="4" placeholder="Tell us about your interests (e.g., private Land Cruiser, boutique ger camps, beginner horse riding, travel dates)..." class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:border-cerulean-500 focus:bg-white"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-full bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm tracking-wide transition-all shadow-md flex items-center justify-center gap-2">
+                  <span>Send Inquiry to Ulaanbaatar Desk</span>
+                  <i data-lucide="send" class="w-4 h-4 text-cerulean-400"></i>
+                </button>
+              </form>
+            </div>
+
+            <!-- Confirmation Box -->
+            <div id="custom-trip-confirmation" class="hidden p-10 rounded-3xl bg-white shadow-md border border-cerulean-500/30 text-center">
+              <div class="w-14 h-14 rounded-full bg-navy-900 text-cerulean-400 flex items-center justify-center mx-auto mb-5">
+                <i data-lucide="check" class="w-7 h-7"></i>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-widest text-cerulean-600 block mb-2">Inquiry Received</span>
+              <h3 class="font-serif text-3xl text-slate-900 mb-3">Bayarlalaa, <span id="contact-confirm-name">Traveler</span>!</h3>
+              <p class="text-slate-600 text-sm max-w-md mx-auto leading-relaxed mb-6">
+                Our senior route planner in Ulaanbaatar is preparing your custom Mongolia itinerary and will email you within 12 hours.
+              </p>
+              <button onclick="resetCustomContactForm()" class="px-6 py-3 rounded-full bg-navy-900 text-white text-xs font-bold uppercase tracking-wider">
+                Send Another Inquiry
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MULTI-COLUMN FOOTER WITH TELEPORT LINKS                               -->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy-950 text-snow pt-16 pb-10 px-4 sm:px-8 lg:px-14 border-t border-cerulean-300/15 mt-auto">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-cerulean-300/15">
+        <!-- Brand Column -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-full bg-cerulean-400 text-navy-950 flex items-center justify-center">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+            </div>
+            <span class="font-serif text-lg tracking-[0.16em] font-bold">NOMADSKHANORA</span>
+          </div>
+          <p class="text-slateblue text-xs sm:text-sm leading-relaxed mb-4">
+            Mongolian tour company based in Ulaanbaatar. Crafting small-group and private 4x4 journeys across the steppe, Gobi, and northern taiga.
+          </p>
+          <p class="text-xs text-cerulean-400 font-semibold">Bayangol District, Ulaanbaatar, Mongolia</p>
+        </div>
+
+        <!-- Quick Teleport Menu -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-cerulean-400 mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-sm text-mist">
+            <li><button onclick="teleportTo('home')" class="hover:text-cerulean-300 transition-colors">Home</button></li>
+            <li><button onclick="teleportTo('tours')" class="hover:text-cerulean-300 transition-colors">All Mongolia Tours</button></li>
+            <li><button onclick="teleportTo('destinations')" class="hover:text-cerulean-300 transition-colors">Destinations Guide</button></li>
+            <li><button onclick="teleportTo('about')" class="hover:text-cerulean-300 transition-colors">About Us &amp; Fleet</button></li>
+            <li><button onclick="teleportTo('guide')" class="hover:text-cerulean-300 transition-colors">Travel Info &amp; Visa</button></li>
+          </ul>
+        </div>
+
+        <!-- Popular Regions -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-cerulean-400 mb-4">Top Expeditions</h4>
+          <ul class="space-y-2.5 text-sm text-mist">
+            <li><button onclick="teleportTo('tours', { region: 'Gobi Desert' })" class="hover:text-cerulean-300 transition-colors">Great Gobi Desert Tours</button></li>
+            <li><button onclick="teleportTo('tours', { region: 'Central Mongolia' })" class="hover:text-cerulean-300 transition-colors">Orkhon Valley Horse Treks</button></li>
+            <li><button onclick="teleportTo('tours', { region: 'Khuvsgul & North' })" class="hover:text-cerulean-300 transition-colors">Tsaatan Reindeer Herders</button></li>
+            <li><button onclick="teleportTo('tours', { region: 'Terelj National Park' })" class="hover:text-cerulean-300 transition-colors">Terelj Day &amp; Weekend Trips</button></li>
+            <li><button onclick="teleportTo('tours', { region: 'Western Altai' })" class="hover:text-cerulean-300 transition-colors">Altai Golden Eagle Hunters</button></li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-cerulean-400 mb-4">Local Desk</h4>
+          <ul class="space-y-2.5 text-sm text-mist">
+            <li>+976 8889-2569</li>
+            <li>NomadsKhanora@gmail.com</li>
+            <li>Mon – Sat: 09:30 – 19:30 (ULAT)</li>
+            <li class="pt-2">
+              <button onclick="teleportTo('contact')" class="px-5 py-2.5 rounded-full bg-cerulean-400 hover:bg-cerulean-300 text-navy-950 text-xs font-bold uppercase tracking-wider transition-colors">
+                Request Custom Quote
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateblue">
+        <p>© 2026 NomadsKhanora (Ulaanbaatar, Mongolia). All rights reserved.</p>
+        
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- TOUR ITINERARY & INSTANT BOOKING MODAL                                -->
+  <!-- ===================================================================== -->
+  <div id="tour-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-navy-950/75 backdrop-blur-md">
+    <div class="bg-white text-slate-700 w-full max-w-4xl max-h-[92vh] rounded-3xl overflow-hidden shadow-2xl flex flex-col border border-slate-200 fade-in-up">
+      <!-- Top Hero Image -->
+      <div class="relative h-52 sm:h-64 shrink-0 img-fallback-bg">
+        <img id="modal-tour-img" src="" onerror="this.style.display='none'" alt="Tour Banner" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/45 to-transparent"></div>
+        
+        <button onclick="closeTourModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-navy-950/80 hover:bg-cerulean-400 hover:text-navy-950 text-snow flex items-center justify-center transition-colors border border-cerulean-300/20" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="absolute bottom-5 left-6 right-6 text-snow">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="modal-tour-region" class="px-3 py-1 rounded-full bg-cerulean-400 text-navy-950 text-[11px] font-bold uppercase tracking-wider">Gobi Desert</span>
+            <span id="modal-tour-duration" class="px-3 py-1 rounded-full bg-navy-950/75 border border-cerulean-300/20 backdrop-blur-md text-xs font-medium">6 Days / 5 Nights</span>
+            <span id="modal-tour-activity" class="px-3 py-1 rounded-full bg-navy-950/75 border border-cerulean-300/20 backdrop-blur-md text-xs font-medium">Jeep Expedition</span>
+          </div>
+          <h3 id="modal-tour-title" class="font-serif text-2xl sm:text-3xl font-medium">Tour Title</h3>
+        </div>
+      </div>
+
+      <!-- Scrollable Itinerary & Booking Calculator -->
+      <div class="p-6 sm:p-8 overflow-y-auto flex-1 space-y-8 bg-white">
+        <!-- Quick Overview & Inclusions -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-4">
+            <h4 class="font-serif text-xl text-slate-900">Expedition Overview</h4>
+            <p id="modal-tour-desc" class="text-slate-600 text-sm leading-relaxed"></p>
+            <div id="modal-tour-credit"></div>
+            
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-bold uppercase tracking-wider text-cerulean-600 block mb-2">Included in Every Departure</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-cerulean-600"></i> 4x4 Expedition Vehicle &amp; Fuel</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-cerulean-600"></i> Fluent English-Speaking Guide</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-cerulean-600"></i> Tourist Ger Camps &amp; Homestays</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-cerulean-600"></i> All Meals &amp; National Park Fees</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instant Reservation Box (Rich Dark Blue Card) -->
+          <div class="lg:col-span-5">
+            <div id="modal-booking-box" class="p-5 rounded-3xl bg-navy-900 text-snow border border-navy-800 space-y-4 shadow-lg">
+              <div class="flex items-baseline justify-between border-b border-cerulean-300/15 pb-3">
+                <span class="text-xs uppercase tracking-wider text-slateblue">From</span>
+                <div>
+                  <span id="modal-tour-base-price" class="font-serif text-2xl font-bold text-cerulean-400">$790</span>
+                  <span class="text-xs text-slateblue">/ person</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slateblue mb-1">Departure Type</label>
+                <select id="modal-tour-type" onchange="recalcTourModalPrice()" class="w-full p-2.5 rounded-xl bg-navy-950 border border-cerulean-300/20 text-xs font-semibold text-snow focus:outline-none focus:border-cerulean-400">
+                  <option value="1">Small Group Join-In (Max 6 Guests)</option>
+                  <option value="1.25">Private Tour (Your Party Only)</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-slateblue mb-1">Start Date</label>
+                  <input type="date" id="modal-tour-date" value="2027-07-10" class="w-full p-2.5 rounded-xl bg-navy-950 border border-cerulean-300/20 text-xs text-snow focus:outline-none focus:border-cerulean-400" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-slateblue mb-1">Travelers</label>
+                  <input type="number" id="modal-tour-guests" min="1" max="14" value="2" onchange="recalcTourModalPrice()" class="w-full p-2.5 rounded-xl bg-navy-950 border border-cerulean-300/20 text-xs text-snow focus:outline-none focus:border-cerulean-400" />
+                </div>
+              </div>
+
+              <div>
+                <input type="email" id="modal-tour-email" placeholder="Your email for confirmation..." class="w-full p-2.5 rounded-xl bg-navy-950 border border-cerulean-300/20 text-xs text-snow placeholder:text-slateblue/60 focus:outline-none focus:border-cerulean-400" />
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-cerulean-300/15">
+                <span class="text-xs text-slateblue">Estimated Total:</span>
+                <span id="modal-tour-total" class="font-serif text-xl font-bold text-amber-400">$1,580</span>
+              </div>
+
+              <button onclick="confirmModalBooking()" class="w-full py-3 rounded-full bg-cerulean-400 hover:bg-cerulean-300 text-navy-950 text-xs font-bold uppercase tracking-wider transition-colors shadow-lg">
+                Reserve This Departure
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day-by-Day Itinerary -->
+        <div>
+          <h4 class="font-serif text-xl text-slate-900 mb-4">Day-by-Day Route Breakdown</h4>
+          <div id="modal-tour-days" class="space-y-4 border-l-2 border-cerulean-500/40 ml-3 pl-6">
+            <!-- Injected dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
+        <span class="text-xs text-slate-500">Free date changes up to 21 days before departure.</span>
+        <button onclick="closeTourModal()" class="px-5 py-2 rounded-full border border-slate-300 bg-white text-xs font-bold uppercase tracking-wider text-slate-900 hover:bg-slate-100">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NON-INTRUSIVE TOAST NOTIFICATION                                      -->
+  <!-- ===================================================================== -->
+  <div id="toast-banner" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-navy-800 text-snow px-5 py-4 rounded-2xl shadow-2xl border border-cerulean-400/40 flex items-center gap-3 fade-in-up">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-cerulean-400 shrink-0"></i>
+    <p id="toast-message" class="text-sm font-medium"></p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT SPA TELEPORT ENGINE & MONGOLIA TOUR DATA                   -->
+  <!-- ===================================================================== -->
+  <script src="script.js"></script>
+</body>
+</html>
